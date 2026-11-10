@@ -98,13 +98,7 @@ local reactor = peripheral.find("reactor_controller")
 
 local flux = reactor.getFlux()
 ```
-getFuelLevel -- returns number (mB) -- the amount of fuel inside the reactor
-```lua
-local reactor = peripheral.find("reactor_controller")
-
-local fuellevel = reactor.getFuelLevel()
-```
-getFuelTankLevel -- returns number (mb) -- the amount of fuel in the reactor fuel intake port
+getFuelTankLevel -- returns number (mb) -- the amount of fuel in the reactor
 ```lua
 local reactor = peripheral.find("reactor_controller")
 
@@ -128,7 +122,7 @@ local reactor = peripheral.find("reactor_controller")
 
 local INES = reactor.getINES()
 ```
-getInsertion -- returns number (rod insertion, 100% all in, 0% all out)
+getInsertion -- returns number (rod insertion set point, 100% all in, 0% all out)
 ```lua
 local reactor = peripheral.find("reactor_controller")
 
@@ -170,3 +164,245 @@ local reactor = peripheral.find("reactor_controller")
 
 local fuelTemp = reactor.getMaxFuel()
 ```
+getMelt -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local melt = reactor.getMelt()
+```
+getModeration -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local moderation = reactor.getModeration()
+```
+getOutputSU -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local su = reactor.getOutputSU()
+```
+getPeaking -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local peaking = reactor.getPeaking()
+```
+getPeriod -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local period = reactor.getPeriod()
+```
+getPower -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local power = reactor.getPower()
+```
+getPressure -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local pressure = reactor.getPressure()
+```
+getPrimaryCoolantLevel -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local coolantLevel = reactor.getPrimaryCoolantLevel()
+```
+getRadiation -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local radiation = reactor.getRadiation()
+```
+getReactivity -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local reactivity = reactor.getReactivity()
+```
+getRodPosition -- returns number (current rod insertion if they haven't met the set point yet, 100% all in and 0% all out)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local rodPosition = reactor.getRodPosition()
+```
+getRodReach -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local rodReach = reactor.getRodReach()
+```
+getSGLevel -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local sgLevel = reactor.getSGLevel()
+```
+getStartupRate -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local sur = reactor.getStartupRate()
+```
+getState -- returns string (same value as the top right corner of the control desk "Cold", "Heating", "Critical", etc...)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local state = reactor.getState()
+```
+getSteamOutput -- returns number (mB/s)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local steamOut = reactor.getSteamOutput()
+```
+getSteamTankLevel -- returns number (the hot leg reactor port internal buffer level)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local steamLevel = reactor.getSteamTankLevel()
+```
+getTemperature -- returns number (degrees celcius)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local temp = reactor.getTemperature()
+```
+getThermalPower -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local thermalPower = reactor.getThermalPower()
+```
+getTrips -- returns table containing all the current alarm names e.g {"FLUX HIGH", "PRESS LOW"}
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local tripMap = reactor.getTrips()
+```
+getType -- returns string (returns the type of peripheral, a little redundant to include it here but I will anyway)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local type = reactor.getType()
+```
+getVoid -- returns number (percent)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local void = reactor.getVoid()
+```
+getWasteTankLevel -- returns number (mB)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local wasteTankLevel = reactor.getWasteTankLevel()
+```
+getXenonEq -- returns number (percent, level at which xenon poison will equalize at current power level)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local xenonEQ = reactor.getXenonEq()
+```
+getXenonPeak -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local xenonPeak = reactor.getXenonPeak()
+```
+getXenonPoison -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local xenonPoison = reactor.getXenonPoison()
+```
+
+## Is information function
+These functions all return booleans
+
+isAlarm -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local alarm = reactor.isAlarm()
+```
+isOn -- returns number (quick way to check if the rods are at 100% insertion which means the reactor is off and this returns false)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local on = reactor.isOn()
+```
+isPumpActive -- returns number (is the pump (blue button labeled pump in control desk) on)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local pump = reactor.isPumpActive()
+```
+isRodStop -- returns number (is rod stop stopping progression of control rods)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local rodStop = reactor.isRodStop()
+```
+isScrammed -- returns number 
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local scrammed = reactor.isScrammed()
+```
+isVenting -- returns number (is the relief valve open)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+local venting = reactor.isVenting()
+```
+
+## Action functions
+These functions let you actually change something about the reactor, they all return nothing
+
+off -- returns number (sets rods to 100% insertion)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+reactor.off()
+```
+on -- returns number (basically resets scram alarm)
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+reactor.on()
+```
+scram -- returns number
+```lua
+local reactor = peripheral.find("reactor_controller")
+
+reactor.scram()
+```
+setInsertion -- returns number -- takes number (between 0-100) (100% all the way in, 0% all the way out)
+```lua
+local reactor = peripheral.find("reactor_controller")
+local insertion = 50
+-- Sets insertion to 50%
+reactor.setInsertion(insertion)
+```
+setPump -- returns number -- takes boolean
+```lua
+local reactor = peripheral.find("reactor_controller")
+local turnOn = true
+-- Turns on the pump
+reactor.setPump(turnOn)
+```
+setReliefValve -- returns number -- takes boolean
+```lua
+local reactor = peripheral.find("reactor_controller")
+local open = true
+-- Opens the valve
+reactor.setReliefValve(open)
+```
+
+## Events
+There are no events yet...
